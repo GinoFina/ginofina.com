@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #070711;
+  color: #f3f1fb;
+  font-family: theme('fontFamily.body');
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(circle at 52% 20%, rgba(124, 104, 248, 0.18), transparent 27rem),
+    radial-gradient(circle at 16% 8%, rgba(52, 80, 180, 0.16), transparent 28rem),
+    linear-gradient(180deg, #080812 0%, #070711 48%, #06070d 100%);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image: theme('backgroundImage.grid');
+  background-size: 74px 74px;
+  mask-image: linear-gradient(to bottom, black, transparent 92%);
+}
+
+::selection {
+  background: rgba(124, 104, 248, 0.45);
+  color: white;
+}
+
+section {
+  scroll-margin-top: 6rem;
+}
+
+.focus-ring {
+  @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent;
+}
+
+.section-shell {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+}
+
+.kicker {
+  @apply font-mono text-xs font-bold uppercase tracking-[0.38em] text-accent;
+}
+
+.card {
+  @apply rounded-[1.5rem] border border-white/10 bg-panel/75 shadow-soft backdrop-blur;
+}
+
+.particle-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  left: var(--x);
+  top: var(--y);
+  border-radius: 999px;
+  background: rgba(124, 104, 248, var(--alpha));
+  box-shadow: 0 0 18px rgba(124, 104, 248, 0.6);
+  animation: float-particle var(--duration) ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+}
+
+@keyframes float-particle {
+  from { transform: translate3d(0, 0, 0); opacity: 0.35; }
+  to { transform: translate3d(var(--drift-x), var(--drift-y), 0); opacity: 1; }
+}
+
+.scroll-cue {
+  transition: opacity 260ms ease, transform 260ms ease;
+}
+
+.scroll-cue.is-hidden {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+}
+
