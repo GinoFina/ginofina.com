@@ -48,6 +48,34 @@ const resources = {
         intro: 'Un recorrido que mezcla construcción de software, análisis de datos y formación en ingeniería.',
         work: 'Experiencia laboral',
         education: 'Educación',
+        items: {
+          dfAgency: {
+            role: 'Desarrollador de Software',
+            period: 'Jun 2025 - Actualidad',
+            bullets: {
+              0: 'Desarrollo de aplicaciones web con React, Angular, TypeScript y JavaScript.',
+              1: 'Diseño e integración de APIs RESTful y lógica de negocio escalable.',
+              2: 'Modelado UML/MBSE, pruebas unitarias e integración dentro de flujos Scrum/Jira.',
+            },
+          },
+          murne: {
+            role: 'Analista de Datos',
+            period: 'Ene 2024 - Jun 2025',
+            bullets: {
+              0: 'Análisis exploratorio y procesamiento de datos con Python, Pandas y NumPy.',
+              1: 'Dashboards de Power BI para decisiones operativas basadas en datos.',
+              2: 'Modelos de Machine Learning, APIs con FastAPI y consultas SQL avanzadas.',
+            },
+          },
+          utn: {
+            role: 'Ingeniería en Sistemas de Información',
+            period: 'Ene 2021 - Dic 2025',
+            bullets: {
+              0: 'Formación en arquitectura de software, bases de datos, sistemas y gestión tecnológica.',
+              1: 'Enfoque práctico en ingeniería, análisis y resolución de problemas complejos.',
+            },
+          },
+        },
       },
       contact: {
         kicker: 'Contacto',
@@ -56,6 +84,9 @@ const resources = {
         name: 'Nombre completo',
         email: 'Email',
         message: 'Mensaje',
+        namePlaceholder: 'Tu nombre completo',
+        emailPlaceholder: 'tu@email.com',
+        messagePlaceholder: 'Contanos más sobre tu consulta...',
         submit: 'Enviar mensaje',
         sending: 'Enviando...',
         missingConfig: 'El formulario está listo, pero faltan configurar las variables de EmailJS y reCAPTCHA.',
@@ -84,8 +115,38 @@ const resources = {
         languageNames: { spanish: 'Spanish', english: 'English', italian: 'Italian' },
         languageLevels: { spanish: 'Native', english: 'Advanced B2', italian: 'Advanced B2' },
       },
-      experience: { kicker: 'Path', title: 'Experience, education and applied learning.', intro: 'A path that blends software development, data analysis and engineering education.', work: 'Work experience', education: 'Education' },
-      contact: { kicker: 'Contact', title: 'Let’s talk', intro: 'Complete the form and I will get back to you shortly.', name: 'Full name', email: 'Email', message: 'Message', submit: 'Send message', sending: 'Sending...', missingConfig: 'The form is ready, but EmailJS and reCAPTCHA variables are not configured yet.', captchaRequired: 'Complete the reCAPTCHA before sending.', success: 'Message sent. Thanks for reaching out.', error: 'The message could not be sent. Try direct email instead.' },
+      experience: {
+        kicker: 'Path', title: 'Experience, education and applied learning.', intro: 'A path that blends software development, data analysis and engineering education.', work: 'Work experience', education: 'Education',
+        items: {
+          dfAgency: {
+            role: 'Software Developer',
+            period: 'Jun 2025 - Present',
+            bullets: {
+              0: 'Web application development with React, Angular, TypeScript and JavaScript.',
+              1: 'Design and integration of RESTful APIs and scalable business logic.',
+              2: 'UML/MBSE modeling, unit testing and integration within Scrum/Jira workflows.',
+            },
+          },
+          murne: {
+            role: 'Data Analyst',
+            period: 'Jan 2024 - Jun 2025',
+            bullets: {
+              0: 'Exploratory analysis and data processing with Python, Pandas and NumPy.',
+              1: 'Power BI dashboards for data-driven operational decisions.',
+              2: 'Machine Learning models, FastAPI APIs and advanced SQL queries.',
+            },
+          },
+          utn: {
+            role: 'Information Systems Engineering',
+            period: 'Jan 2021 - Dec 2025',
+            bullets: {
+              0: 'Training in software architecture, databases, systems and technology management.',
+              1: 'Practical focus on engineering, analysis and solving complex problems.',
+            },
+          },
+        },
+      },
+      contact: { kicker: 'Contact', title: "Let's talk", intro: 'Complete the form and I will get back to you shortly.', name: 'Full name', email: 'Email', message: 'Message', namePlaceholder: 'Your full name', emailPlaceholder: 'you@email.com', messagePlaceholder: 'Tell us more about your inquiry...', submit: 'Send message', sending: 'Sending...', missingConfig: 'The form is ready, but EmailJS and reCAPTCHA variables are not configured yet.', captchaRequired: 'Complete the reCAPTCHA before sending.', success: 'Message sent. Thanks for reaching out.', error: 'The message could not be sent. Try direct email instead.' },
       footer: 'All rights reserved.',
     },
   },
@@ -94,7 +155,7 @@ const resources = {
       nav: { home: 'Home', projects: 'Progetti', about: 'Su di me', skills: 'Competenze', experience: 'Esperienza', contact: 'Contatto' },
       common: { openProject: 'Vedi progetto', downloadCv: 'Scarica CV', contactMe: 'Contattami', viewCredential: 'Vedi certificato' },
       hero: { kicker: 'Ciao, sono', title: 'Precision in Data, Power in Code', subtitle: 'Analizzo informazioni per prendere decisioni, combinando criterio ingegneristico e lettura analitica del business.', body: 'Ingegnere dei Sistemi Informativi · Full-Stack Developer · Data Analyst', cta: 'Contattami', scroll: 'Scorri per esplorare' },
-      projects: { kicker: 'Progetti', title: 'Prodotti reali, architetture concrete.', intro: 'Progetti digitali pensati per essere solidi, funzionare bene e sostenere un’esperienza chiara end-to-end.', dfAgency: 'Sito web per un’agenzia di rappresentanza sportiva. Landing page multi-lingua con sistema di contatto, integrazioni social e animazioni premium.' },
+      projects: { kicker: 'Progetti', title: 'Prodotti reali, architetture concrete.', intro: "Progetti digitali pensati per essere solidi, funzionare bene e sostenere un'esperienza chiara end-to-end.", dfAgency: "Sito web per un'agenzia di rappresentanza sportiva. Landing page multi-lingua con sistema di contatto, integrazioni social e animazioni premium." },
       about: { kicker: 'Su di me', title: 'Dati, software e decisioni con direzione.', body: 'Combino capacità analitiche per trasformare dati complessi in decisioni strategiche con solidità tecnica per costruire e implementare applicazioni scalabili. Mi interessano prodotti che non solo siano belli, ma che spieghino, risolvano e durino.', credentials: 'Credenziali' },
       skills: {
         kicker: 'Competenze', title: 'Stack tecnico, criterio analitico e abitudini di team.', hard: 'Hard skills', soft: 'Soft skills', languages: 'Lingue', categories: { frontend: 'Frontend & UI', backend: 'Backend & API', data: 'Dati & BI', workflow: 'Workflow & Qualità' },
@@ -107,8 +168,38 @@ const resources = {
         languageNames: { spanish: 'Spagnolo', english: 'Inglese', italian: 'Italiano' },
         languageLevels: { spanish: 'Nativo', english: 'Avanzato B2', italian: 'Avanzato B2' },
       },
-      experience: { kicker: 'Percorso', title: 'Esperienza, formazione e apprendimento applicato.', intro: 'Un percorso che unisce sviluppo software, analisi dati e formazione ingegneristica.', work: 'Esperienza lavorativa', education: 'Formazione' },
-      contact: { kicker: 'Contatto', title: 'Parliamo', intro: 'Completa il modulo e ti rispondo a breve.', name: 'Nome completo', email: 'Email', message: 'Messaggio', submit: 'Invia messaggio', sending: 'Invio...', missingConfig: 'Il modulo è pronto, ma mancano le variabili EmailJS e reCAPTCHA.', captchaRequired: 'Completa il reCAPTCHA prima di inviare.', success: 'Messaggio inviato. Grazie per aver scritto.', error: 'Non è stato possibile inviare il messaggio. Prova via email diretta.' },
+      experience: {
+        kicker: 'Percorso', title: 'Esperienza, formazione e apprendimento applicato.', intro: 'Un percorso che unisce sviluppo software, analisi dati e formazione ingegneristica.', work: 'Esperienza lavorativa', education: 'Formazione',
+        items: {
+          dfAgency: {
+            role: 'Sviluppatore Software',
+            period: 'Giu 2025 - Attuale',
+            bullets: {
+              0: 'Sviluppo di applicazioni web con React, Angular, TypeScript e JavaScript.',
+              1: 'Progettazione e integrazione di API RESTful e logica di business scalabile.',
+              2: 'Modellazione UML/MBSE, test unitari e integrazione in flussi Scrum/Jira.',
+            },
+          },
+          murne: {
+            role: 'Analista di Dati',
+            period: 'Gen 2024 - Giu 2025',
+            bullets: {
+              0: 'Analisi esplorativa e elaborazione dati con Python, Pandas e NumPy.',
+              1: 'Dashboard Power BI per decisioni operative basate sui dati.',
+              2: 'Modelli di Machine Learning, API con FastAPI e query SQL avanzate.',
+            },
+          },
+          utn: {
+            role: 'Ingegneria dei Sistemi Informativi',
+            period: 'Gen 2021 - Dic 2025',
+            bullets: {
+              0: 'Formazione in architettura software, database, sistemi e gestione tecnologica.',
+              1: "Approccio pratico all'ingegneria, all'analisi e alla risoluzione di problemi complessi.",
+            },
+          },
+        },
+      },
+      contact: { kicker: 'Contatto', title: 'Parliamo', intro: 'Completa il modulo e ti rispondo a breve.', name: 'Nome completo', email: 'Email', message: 'Messaggio', namePlaceholder: 'Il tuo nome completo', emailPlaceholder: 'tu@email.com', messagePlaceholder: 'Dicci di più sulla tua richiesta...', submit: 'Invia messaggio', sending: 'Invio...', missingConfig: 'Il modulo è pronto, ma mancano le variabili EmailJS e reCAPTCHA.', captchaRequired: 'Completa il reCAPTCHA prima di inviare.', success: 'Messaggio inviato. Grazie per aver scritto.', error: 'Non è stato possibile inviare il messaggio. Prova via email diretta.' },
       footer: 'Tutti i diritti riservati.',
     },
   },

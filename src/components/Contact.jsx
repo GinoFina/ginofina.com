@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import emailjs from '@emailjs/browser'
 import ReCAPTCHA from 'react-google-recaptcha'
 import { useTranslation } from 'react-i18next'
@@ -27,6 +27,7 @@ function SendIcon() {
 export default function Contact() {
   const { t } = useTranslation()
   const captchaRef = useRef(null)
+  const dismissRef = useRef(null)
   const [form, setForm] = useState(initialForm)
   const [status, setStatus] = useState({ type: 'idle', message: '' })
   const [sending, setSending] = useState(false)
@@ -39,6 +40,17 @@ export default function Contact() {
   }), [])
 
   const isConfigured = Object.values(config).every(Boolean)
+
+  // Auto-dismiss success message after 5 seconds
+  useEffect(() => {
+    if (status.type === 'success') {
+      clearTimeout(dismissRef.current)
+      dismissRef.current = setTimeout(() => {
+        setStatus({ type: 'idle', message: '' })
+      }, 5000)
+    }
+    return () => clearTimeout(dismissRef.current)
+  }, [status.type])
 
   const handleChange = (event) => {
     const { name, value } = event.target
@@ -104,21 +116,21 @@ export default function Contact() {
               <span className="font-mono text-xs font-bold uppercase tracking-[0.24em] text-mist">{t('contact.name')}</span>
               <div className="relative">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted"><FieldIcon type="user" /></span>
-                <input name="name" value={form.name} onChange={handleChange} required minLength={2} className="focus-ring w-full rounded-xl border border-accent/20 bg-deep/60 px-12 py-4 text-white outline-none transition placeholder:text-muted/60" placeholder="Tu nombre completo" />
+                <input name="name" value={form.name} onChange={handleChange} required minLength={2} className="focus-ring w-full rounded-xl border border-accent/20 bg-deep/60 px-12 py-4 text-white outline-none transition placeholder:text-muted/60" placeholder={t('contact.namePlaceholder')} />
               </div>
             </label>
             <label className="grid gap-2">
               <span className="font-mono text-xs font-bold uppercase tracking-[0.24em] text-mist">{t('contact.email')}</span>
               <div className="relative">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted"><FieldIcon type="mail" /></span>
-                <input name="email" type="email" value={form.email} onChange={handleChange} required className="focus-ring w-full rounded-xl border border-accent/20 bg-deep/60 px-12 py-4 text-white outline-none transition placeholder:text-muted/60" placeholder="tu@email.com" />
+                <input name="email" type="email" value={form.email} onChange={handleChange} required className="focus-ring w-full rounded-xl border border-accent/20 bg-deep/60 px-12 py-4 text-white outline-none transition placeholder:text-muted/60" placeholder={t('contact.emailPlaceholder')} />
               </div>
             </label>
             <label className="grid gap-2">
               <span className="font-mono text-xs font-bold uppercase tracking-[0.24em] text-mist">{t('contact.message')}</span>
               <div className="relative">
                 <span className="absolute left-4 top-5 text-muted"><FieldIcon type="message" /></span>
-                <textarea name="message" value={form.message} onChange={handleChange} required minLength={10} rows="5" className="focus-ring w-full resize-none rounded-xl border border-accent/20 bg-deep/60 px-12 py-4 text-white outline-none transition placeholder:text-muted/60" placeholder="Contanos más sobre tu consulta..." />
+                <textarea name="message" value={form.message} onChange={handleChange} required minLength={10} rows="5" className="focus-ring w-full resize-none rounded-xl border border-accent/20 bg-deep/60 px-12 py-4 text-white outline-none transition placeholder:text-muted/60" placeholder={t('contact.messagePlaceholder')} />
               </div>
             </label>
 
@@ -131,7 +143,7 @@ export default function Contact() {
             )}
 
             {status.message && (
-              <p className={`rounded-2xl border p-4 text-sm leading-6 ${status.type === 'success' ? 'border-accent/40 bg-accent/10 text-accent' : 'border-accent/30 bg-accent/10 text-accent'}`}>
+              <p className={`rounded-2xl border p-4 text-sm leading-6 transition-all ${status.type === 'success' ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400' : 'border-accent/30 bg-accent/10 text-accent'}`}>
                 {status.message}
               </p>
             )}

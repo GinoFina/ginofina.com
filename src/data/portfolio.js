@@ -23,41 +23,34 @@ export const projects = [
   },
 ]
 
+// Each experience item uses i18n keys for role, period and bullets
 export const experience = [
   {
     type: 'work',
     company: 'DF-Agency',
-    role: 'Desarrollador de Software',
-    period: 'Jun 2025 - Actualidad',
+    roleKey: 'experience.items.dfAgency.role',
+    periodKey: 'experience.items.dfAgency.period',
     logo: '/assets/df-agencylogo.jpg',
-    bullets: [
-      'Desarrollo de aplicaciones web con React, Angular, TypeScript y JavaScript.',
-      'Diseño e integración de APIs RESTful y lógica de negocio escalable.',
-      'Modelado UML/MBSE, pruebas unitarias e integración dentro de flujos Scrum/Jira.',
-    ],
+    bulletsKey: 'experience.items.dfAgency.bullets',
+    bulletsCount: 3,
   },
   {
     type: 'work',
     company: 'Murne S.A.',
-    role: 'Analista de Datos',
-    period: 'Ene 2024 - Jun 2025',
+    roleKey: 'experience.items.murne.role',
+    periodKey: 'experience.items.murne.period',
     logo: '/assets/murnesalogo.png',
-    bullets: [
-      'Análisis exploratorio y procesamiento de datos con Python, Pandas y NumPy.',
-      'Dashboards de Power BI para decisiones operativas basadas en datos.',
-      'Modelos de Machine Learning, APIs con FastAPI y consultas SQL avanzadas.',
-    ],
+    bulletsKey: 'experience.items.murne.bullets',
+    bulletsCount: 3,
   },
   {
     type: 'education',
     company: 'Universidad Tecnológica Nacional',
-    role: 'Ingeniería en Sistemas de Información',
-    period: 'Ene 2021 - Dic 2025',
+    roleKey: 'experience.items.utn.role',
+    periodKey: 'experience.items.utn.period',
     logo: '/assets/UTNlogo.jpg',
-    bullets: [
-      'Formación en arquitectura de software, bases de datos, sistemas y gestión tecnológica.',
-      'Enfoque práctico en ingeniería, análisis y resolución de problemas complejos.',
-    ],
+    bulletsKey: 'experience.items.utn.bullets',
+    bulletsCount: 2,
   },
 ]
 
