@@ -60,10 +60,10 @@ export const credentials = [
 ]
 
 export const skillCategories = [
-  { key: 'frontend', items: ['React', 'Angular', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Tailwind', 'Figma'] },
-  { key: 'backend', items: ['Node.js', 'FastAPI', 'REST APIs', 'Postman', 'Testing'] },
-  { key: 'data', items: ['Python', 'Pandas', 'NumPy', 'SQL', 'Power BI', 'Matplotlib', 'Machine Learning'] },
-  { key: 'workflow', items: ['Git', 'GitHub', 'Jira', 'UML/MBSE', 'CRISP-DM', 'Metodologías ágiles'] },
+  { key: 'frontend', items: ['React', 'Angular', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Tailwind', 'SASS', 'Bootstrap', 'Angular Material', 'Figma'] },
+  { key: 'backend', items: ['Node.js', '.NET (C#)', 'Entity Framework', 'FastAPI', 'REST APIs', 'JWT', 'MySQL', 'Postman', 'Testing'] },
+  { key: 'data', items: ['Python', 'Pandas', 'NumPy', 'SQL', 'Power BI', 'Scikit-Learn', 'OpenCV', 'LangChain', 'OpenAI', 'Matplotlib', 'Machine Learning'] },
+  { key: 'workflow', items: ['Git', 'GitHub', 'Jira', 'UML/MBSE', 'DER', 'CRISP-DM', 'Metodologías ágiles', 'Claude Code'] },
 ]
 
 export const languages = [
