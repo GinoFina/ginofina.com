@@ -25,7 +25,7 @@ function SendIcon() {
 }
 
 export default function Contact() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const captchaRef = useRef(null)
   const dismissRef = useRef(null)
   const [form, setForm] = useState(initialForm)
@@ -135,8 +135,8 @@ export default function Contact() {
             </label>
 
             {isConfigured ? (
-              <div className="mx-auto overflow-hidden rounded-2xl border border-white/10 bg-white p-3">
-                <ReCAPTCHA ref={captchaRef} sitekey={config.recaptchaKey} theme="dark" />
+              <div className="mx-auto flex justify-center">
+                <ReCAPTCHA key={i18n.language} ref={captchaRef} sitekey={config.recaptchaKey} theme="dark" hl={i18n.language} />
               </div>
             ) : (
               <p className="rounded-2xl border border-accent/30 bg-accent/10 p-4 text-sm leading-6 text-accent">{t('contact.missingConfig')}</p>

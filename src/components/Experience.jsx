@@ -1,6 +1,24 @@
 import { useTranslation } from 'react-i18next'
 import { experience, credentials } from '../data/portfolio.js'
 
+function BriefcaseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="mb-1 mr-3 inline-block h-6 w-6 text-accent" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+    </svg>
+  )
+}
+
+function CapIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="mb-1 mr-3 inline-block h-7 w-7 text-accent" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+      <path d="M6 12v5c3 3 9 3 12 0v-5" />
+    </svg>
+  )
+}
+
 function ExperienceCard({ item }) {
   const { t } = useTranslation()
   const isDf = item.company === 'DF-Agency'
@@ -16,11 +34,11 @@ function ExperienceCard({ item }) {
           <h4 className="mt-3 font-display text-2xl font-bold text-white">{t(item.roleKey)}</h4>
           <p className="mt-1 font-semibold text-muted">{item.company}</p>
         </div>
-        <div className={`grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-2xl border border-white/10 ${isDf ? 'bg-black' : 'bg-white'}`}>
+        <div className={`grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-2xl border border-white/10 ${isDf ? 'bg-transparent' : 'bg-white'}`}>
           <img
             src={item.logo}
             alt=""
-            className={isDf ? 'h-10 w-10 object-contain' : 'h-11 w-11 object-contain'}
+            className={isDf ? 'h-full w-full scale-[1.35] object-cover' : 'h-11 w-11 object-contain'}
           />
         </div>
       </div>
@@ -53,7 +71,10 @@ export default function Experience() {
         <div className="grid gap-10">
           {/* Work — single column stacked */}
           <div>
-            <h3 className="mb-5 font-display text-2xl font-bold text-white">{t('experience.work')}</h3>
+            <h3 className="mb-5 flex items-center font-display text-2xl font-bold text-white">
+              <BriefcaseIcon />
+              {t('experience.work')}
+            </h3>
             <div className="grid gap-5">
               {work.map((item) => <ExperienceCard key={`${item.company}-${item.periodKey}`} item={item} />)}
             </div>
@@ -61,7 +82,10 @@ export default function Experience() {
 
           {/* Education */}
           <div>
-            <h3 className="mb-5 font-display text-2xl font-bold text-white">{t('experience.education')}</h3>
+            <h3 className="mb-5 flex items-center font-display text-2xl font-bold text-white">
+              <CapIcon />
+              {t('experience.education')}
+            </h3>
             <div className="grid gap-5">
               {education.map((item) => <ExperienceCard key={`${item.company}-${item.periodKey}`} item={item} />)}
             </div>

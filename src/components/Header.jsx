@@ -66,14 +66,14 @@ export default function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-ink/72 backdrop-blur-xl">
-      <nav className="flex h-[70px] items-center justify-between gap-4 px-6 sm:px-10 lg:px-14">
+      <nav className="relative mx-auto flex h-[70px] w-full max-w-[1400px] items-center justify-between px-6 sm:px-10">
         {/* Logo: Gino Fina */}
         <a href="#home" className="focus-ring rounded-full font-display text-lg font-bold tracking-tight text-white">
           Gino Fina
         </a>
 
         {/* Nav links (desktop) */}
-        <div className="hidden items-center gap-8 lg:flex">
+        <div className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-8 lg:flex">
           {navItems.map(([key, href]) => (
             <a key={key} href={href} className={`focus-ring relative py-6 text-sm font-bold transition ${active === key ? 'text-white' : 'text-muted hover:text-white'}`}>
               {t(`nav.${key}`)}
@@ -154,9 +154,8 @@ export default function Header() {
                   key={language}
                   type="button"
                   onClick={() => changeLanguage(language)}
-                  className={`rounded-2xl border px-3 py-2 text-xs font-bold uppercase tracking-[0.22em] ${
-                    i18n.language === language ? 'border-accent bg-accent text-white' : 'border-white/10 text-muted'
-                  }`}
+                  className={`rounded-2xl border px-3 py-2 text-xs font-bold uppercase tracking-[0.22em] ${i18n.language === language ? 'border-accent bg-accent text-white' : 'border-white/10 text-muted'
+                    }`}
                 >
                   {language}
                 </button>

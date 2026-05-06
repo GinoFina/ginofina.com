@@ -101,34 +101,21 @@ export default function Hero() {
   }, [])
 
   return (
-    <section id="home" className="relative flex min-h-screen flex-col items-center justify-center pt-[70px]">
+    <section id="home" className="relative flex min-h-screen flex-col items-center justify-center pb-24 pt-[70px] sm:pb-32">
       {/* Glow background */}
       <div className="absolute left-1/2 top-32 h-96 w-96 -translate-x-1/2 rounded-full bg-accent/20 blur-[140px]" />
       <div className="absolute right-1/4 bottom-1/3 h-64 w-64 rounded-full bg-violet/10 blur-[100px]" />
 
       <div className="section-shell relative w-full py-16">
 
-        {/* Top: Hola soy Gino Fina + animated role — HORIZONTAL */}
-        <div className="mb-12 flex flex-wrap items-baseline justify-center gap-x-4 gap-y-2 text-center">
-          <p className="font-mono text-xs font-bold uppercase tracking-[0.38em] text-accent">
-            {t('hero.kicker')} Gino Fina
-          </p>
-          <span
-            className="font-display text-2xl font-bold tracking-[-0.03em] text-white sm:text-3xl"
-            style={{
-              opacity: visible ? 1 : 0,
-              transform: visible ? 'translateY(0)' : 'translateY(8px)',
-              transition: 'opacity 0.35s ease, transform 0.35s ease',
-            }}
-          >
-            — {roles[roleIndex]}
-          </span>
-        </div>
-
         {/* Main layout: photo + content */}
-        <div className="grid items-center gap-10 lg:grid-cols-[300px_1fr]">
+        <div className="grid items-start gap-10 lg:grid-cols-[300px_1fr]">
           {/* Left: photo */}
           <div className="mx-auto w-full max-w-[240px] lg:max-w-none">
+            {/* Hola, soy Gino Fina */}
+            <p className="mb-5 text-center font-display text-2xl font-bold tracking-tight text-accent lg:ml-2 lg:text-left">
+              {t('hero.kicker')} Gino Fina
+            </p>
             <div className="relative">
               <div className="absolute -inset-3 rounded-[2rem] bg-accent/15 blur-3xl" />
               <div className="card relative overflow-hidden p-2">
@@ -144,7 +131,18 @@ export default function Hero() {
           {/* Right: title, body, social buttons, CV */}
           <div className="flex flex-col gap-6">
             <div>
-              <h1 className="font-display text-3xl font-bold tracking-[-0.04em] text-white sm:text-4xl xl:text-5xl">
+              {/* Animated role */}
+              <span
+                className="mb-5 block font-display text-2xl font-bold tracking-[-0.03em] text-white sm:text-3xl"
+                style={{
+                  opacity: visible ? 1 : 0,
+                  transform: visible ? 'translateY(0)' : 'translateY(8px)',
+                  transition: 'opacity 0.35s ease, transform 0.35s ease',
+                }}
+              >
+                {roles[roleIndex]}
+              </span>
+              <h1 className="font-display text-2xl font-bold tracking-[-0.04em] text-white sm:text-3xl xl:text-4xl">
                 {t('about.title')}
               </h1>
               <p className="mt-5 text-base leading-8 text-muted sm:text-lg">
