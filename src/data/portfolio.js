@@ -20,6 +20,14 @@ export const projects = [
     url: 'https://df-agency.vercel.app/',
     image: '/assets/screenshotdf-agencypage.png',
     tags: ['React', 'Vite', 'Tailwind', 'EmailJS', 'i18n'],
+    descriptionKey: 'projects.dfAgency',
+  },
+  {
+    title: 'Estacionamiento.ai',
+    url: 'https://github.com/GinoFina/estacionamiento.ai',
+    image: '/assets/screenshotestacionamientoia.png',
+    tags: ['Python', 'FastAPI', 'OpenCV', 'Machine Learning', 'Mercado Pago', 'SQLite', 'Tailwind'],
+    descriptionKey: 'projects.estacionamientoIa',
   },
 ]
 

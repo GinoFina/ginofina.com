@@ -19,6 +19,7 @@ const resources = {
         title: 'Productos reales, arquitecturas concretas.',
         intro: 'Proyectos digitales pensados para verse sólidos, funcionar bien y sostener una experiencia clara de punta a punta.',
         dfAgency: 'Plataforma web para agencia de representación deportiva. Landing page multi-idioma con sistema de contacto e integraciones con redes sociales.',
+        estacionamientoIa: 'Sistema integral de gestión para estacionamientos con detección por visión artificial. Incluye monitoreo de ocupación en tiempo real por cámaras, control de tarifas dinámico y pasarela de pagos integrada.',
       },
       about: {
         kicker: 'Sobre mí',
@@ -102,7 +103,7 @@ const resources = {
       nav: { home: 'Home', projects: 'Projects', about: 'About', skills: 'Skills', experience: 'Experience', contact: 'Contact' },
       common: { openProject: 'View project', downloadCv: 'Download CV', contactMe: 'Contact me', viewCredential: 'View credential' },
       hero: { kicker: 'Hi, I am', title: 'Precision in Data, Power in Code', subtitle: 'I analyze information for decision-making, combining engineering judgment with analytical business thinking.', body: 'Information Systems Engineer · Full-Stack Developer · Data Analyst', cta: 'Contact me', scroll: 'Scroll to explore' },
-      projects: { kicker: 'Projects', title: 'Real products, concrete architectures.', intro: 'Digital projects designed to feel solid, work well and sustain a clear end-to-end experience.', dfAgency: 'Website for a sports representation agency. Multi-language landing page with contact system and integrations with social networks.' },
+      projects: { kicker: 'Projects', title: 'Real products, concrete architectures.', intro: 'Digital projects designed to feel solid, work well and sustain a clear end-to-end experience.', dfAgency: 'Website for a sports representation agency. Multi-language landing page with contact system and integrations with social networks.', estacionamientoIa: 'Comprehensive parking management system with computer vision detection. Includes real-time occupancy monitoring via cameras, dynamic pricing control, and integrated payment gateway.' },
       about: { kicker: 'About', title: 'Data, software and decisions with direction.', body: 'I combine analytical skills to transform complex data into strategic decisions with the technical strength to build and implement scalable applications. I care about products that do not just look good, but explain something, solve something and can last.', credentials: 'Credentials' },
       skills: {
         kicker: 'Skills', title: 'Technical stack, analytical judgment and team habits.', hard: 'Hard skills', soft: 'Soft skills', languages: 'Languages', categories: { frontend: 'Frontend & UI', backend: 'Backend & APIs', data: 'Data & BI', workflow: 'Workflow & Quality' },
@@ -155,7 +156,7 @@ const resources = {
       nav: { home: 'Home', projects: 'Progetti', about: 'Su di me', skills: 'Competenze', experience: 'Esperienza', contact: 'Contatto' },
       common: { openProject: 'Vedi progetto', downloadCv: 'Scarica CV', contactMe: 'Contattami', viewCredential: 'Vedi certificato' },
       hero: { kicker: 'Ciao, sono', title: 'Precision in Data, Power in Code', subtitle: 'Analizzo informazioni per prendere decisioni, combinando criterio ingegneristico e lettura analitica del business.', body: 'Ingegnere dei Sistemi Informativi · Full-Stack Developer · Data Analyst', cta: 'Contattami', scroll: 'Scorri per esplorare' },
-      projects: { kicker: 'Progetti', title: 'Prodotti reali, architetture concrete.', intro: "Progetti digitali pensati per essere solidi, funzionare bene e sostenere un'esperienza chiara end-to-end.", dfAgency: "Sito web per un'agenzia di rappresentanza sportiva. Landing page multi-lingua con sistema di contatto e integrazioni social." },
+      projects: { kicker: 'Progetti', title: 'Prodotti reali, architetture concrete.', intro: "Progetti digitali pensati per essere solidi, funzionare bene e sostenere un'esperienza chiara end-to-end.", dfAgency: "Sito web per un'agenzia di rappresentanza sportiva. Landing page multi-lingua con sistema di contatto e integrazioni social.", estacionamientoIa: "Sistema completo di gestione per parcheggi con rilevamento tramite visione artificiale. Include monitoraggio dell'occupazione in tempo reale tramite telecamere, controllo dinamico delle tariffe e gateway di pagamento integrato." },
       about: { kicker: 'Su di me', title: 'Dati, software e decisioni con direzione.', body: 'Combino capacità analitiche per trasformare dati complessi in decisioni strategiche con solidità tecnica per costruire e implementare applicazioni scalabili. Mi interessano prodotti che non solo siano belli, ma che spieghino, risolvano e durino.', credentials: 'Credenziali' },
       skills: {
         kicker: 'Competenze', title: 'Stack tecnico, criterio analitico e abitudini di team.', hard: 'Hard skills', soft: 'Soft skills', languages: 'Lingue', categories: { frontend: 'Frontend & UI', backend: 'Backend & API', data: 'Dati & BI', workflow: 'Workflow & Qualità' },

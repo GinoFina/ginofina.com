@@ -33,7 +33,7 @@ export default function Projects() {
 
                 <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
                   <h3 className="font-display text-3xl font-bold tracking-[-0.04em] text-white">{project.title}</h3>
-                  <p className="mt-5 max-w-2xl text-lg leading-8 text-muted">{t('projects.dfAgency')}</p>
+                  <p className="mt-5 max-w-2xl text-lg leading-8 text-muted">{t(project.descriptionKey)}</p>
                   <div className="mt-7 flex flex-wrap gap-3">
                     {project.tags.map((tag) => (
                       <span key={tag} className="rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 font-mono text-sm text-mist">
